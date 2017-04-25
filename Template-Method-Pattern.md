@@ -94,5 +94,42 @@ Realization.stepFor
 Generalization.stepFor
 ```
 
+### Use Lambda to implement Template Method Pattern
+``` Java
+Interface Generalization {
+    private void stepOne() {
+        System.out.println("Generalization.stepOne");
+    }
+
+    void stepTwo();
+
+    void stepThr();
+
+    void stepFor() {
+        System.out.println( "Generalization.stepFor" );
+    }
+}
+
+public class TemplateMethodDemoLambda {
+  public static void main(String[] args) {
+    /**
+     * Using lambda expression to create different 
+     * implementation of the abstract workflow
+     */
+    findSolution(()->System.out.println("Doing StepTwo.1..."));
+    findSolution(()->System.out.println("Doing StepTwo.2..."));
+    findSolution(()->System.out.println("Doing StepTwo.3..."));
+  }
+ 
+  static void findSolution(Generalization generalization){
+    System.out.println("Starting the findSolution ...");
+    generalization.stepOne();
+    generalization.stepTwo();
+    generalization.stepThr();
+    generalization.stepFor();
+  }
+}
+```
+
 ### Further Readings:
 * [Patterns I Hate #2: Template Method](http://puredanger.github.io/tech.puredanger.com/2007/07/03/pattern-hate-template/)
