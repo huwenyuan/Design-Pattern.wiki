@@ -96,40 +96,34 @@ Generalization.stepFor
 
 ### Use Lambda to implement Template Method Pattern
 ``` Java
-Interface Generalization {
+public class GeneralizationLambda<T> {
+    // 1. Standardize the skeleton of an algorithm in a "template" method
+    public void findSolution(T t, Consumer<T> stepTwo, Consumer<T> stepThr) {
+        stepOne();
+        stepTwo.accept(t);
+        stepThr.accept(t);
+        stepFor();
+    }
+
+    // 2. Common implementations of individual steps are defined in base class
     private void stepOne() {
         System.out.println("Generalization.stepOne");
     }
 
-    void stepTwo();
-
-    void stepThr();
-
-    void stepFor() {
+    private void stepFor() {
         System.out.println( "Generalization.stepFor" );
     }
 }
 
-public class TemplateMethodDemoLambda {
-  public static void main(String[] args) {
-    /**
-     * Using lambda expression to create different 
-     * implementation of the abstract workflow
-     */
-    findSolution(()->System.out.println("Doing StepTwo.1..."));
-    findSolution(()->System.out.println("Doing StepTwo.2..."));
-    findSolution(()->System.out.println("Doing StepTwo.3..."));
-  }
- 
-  static void findSolution(Generalization generalization){
-    System.out.println("Starting the findSolution ...");
-    generalization.stepOne();
-    generalization.stepTwo();
-    generalization.stepThr();
-    generalization.stepFor();
-  }
-}
-```
+public class TemplateMethodDemo {
+    public static void main(String[] args) {
+        System.out.println("\nTemplate Method Pattern using Lambda");
+        Consumer<String> step2 = (String msg) -> System.out.println("*Lambda: " + msg + " Step Two");
+        Consumer<String> step3 = (String msg) -> System.out.println("*Lambda: " + msg + " Step Three");
+
+        new GeneralizationLambda<String>().findSolution("Solution", step2, step3);
+    }
+}```
 
 ### Further Readings:
 * [Patterns I Hate #2: Template Method](http://puredanger.github.io/tech.puredanger.com/2007/07/03/pattern-hate-template/)
