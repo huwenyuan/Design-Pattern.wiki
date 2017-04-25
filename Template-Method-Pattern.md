@@ -118,12 +118,15 @@ public class GeneralizationLambda<T> {
 public class TemplateMethodDemo {
     public static void main(String[] args) {
         System.out.println("\nTemplate Method Pattern using Lambda");
-        Consumer<String> step2 = (String msg) -> System.out.println("*Lambda: " + msg + " Step Two");
-        Consumer<String> step3 = (String msg) -> System.out.println("*Lambda: " + msg + " Step Three");
+        Consumer<String> step2 =
+            (String msg) -> System.out.println("*Lambda: " + msg + " Step Two");
+        Consumer<String> step3 =
+            (String msg) -> System.out.println("*Lambda: " + msg + " Step Three");
 
         new GeneralizationLambda<String>().findSolution("Solution", step2, step3);
     }
-}```
+}
+```
 
 ### Further Readings:
 * [Patterns I Hate #2: Template Method](http://puredanger.github.io/tech.puredanger.com/2007/07/03/pattern-hate-template/)
