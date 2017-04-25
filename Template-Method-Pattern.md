@@ -11,6 +11,7 @@ from [here](https://sourcemaking.com/design_patterns/template_method/java/2)
 
 ### Key Points:
 * **"template" method consists of individual steps and it's called by user**
+* **some individual steps are common, others are different**
 * **individual steps should be private, not expose to user**
 
 ``` Java
@@ -92,3 +93,6 @@ Specialization.step3_3
 Realization.stepFor
 Generalization.stepFor
 ```
+
+### Further Readings:
+* [Patterns I Hate #2: Template Method](http://puredanger.github.io/tech.puredanger.com/2007/07/03/pattern-hate-template/)
