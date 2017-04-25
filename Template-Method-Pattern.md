@@ -128,5 +128,7 @@ public class TemplateMethodDemo {
 }
 ```
 
+### An Example
+![JuiceMaker](http://3.bp.blogspot.com/-CQKd9prSVBI/UI0_4KFl5LI/AAAAAAAAJR0/FWLkL8kbOYI/s1600/template+method.png) 
 ### Further Readings:
 * [Patterns I Hate #2: Template Method](http://puredanger.github.io/tech.puredanger.com/2007/07/03/pattern-hate-template/)
