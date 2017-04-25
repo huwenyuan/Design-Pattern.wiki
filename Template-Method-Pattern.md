@@ -10,8 +10,8 @@ from [here](https://sourcemaking.com/design_patterns/template_method/java/2)
 6) Derived classes can override and "call back to" base class methods
 
 ### Key Points:
-* "template" method consists of individual steps and it's called by user
-* individual steps should be private, not expose to user
+* **"template" method consists of individual steps and it's called by user**
+* **individual steps should be private, not expose to user**
 
 ``` Java
 abstract class Generalization {
