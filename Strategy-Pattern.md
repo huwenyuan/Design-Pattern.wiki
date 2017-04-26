@@ -127,3 +127,92 @@ public class ShoppingCartTest {
     }
 }
 ```
+
+### Strategy Pattern using Lambda
+1) No need to define strategy interface. But we still need to define 2 concrete classes and replace the pay() method with Consumer interface:
+
+```Java
+public class CreditCardStrategyLambda {
+    private String name;
+    private String cardNumber;
+    private String cvv;
+    private String dateOfExpiry;
+
+    public CreditCardStrategyLambda(String nm, String ccNum, String cvv, String expiryDate){
+        this.name = nm;
+        this.cardNumber = ccNum;
+        this.cvv = cvv;
+        this.dateOfExpiry = expiryDate;
+    }
+
+    public Consumer<Integer> pay = (amount) -> System.out.println(amount + " paid with credit/debit card: " + cardNumber);
+}
+```
+
+```Java
+public class PaypalStrategyLambda {
+    private String emailId;
+    private String password;
+
+    public PaypalStrategyLambda(String email, String pwd){
+        this.emailId = email;
+        this.password = pwd;
+    }
+
+    public Consumer<Integer> pay = (amount) -> System.out.println(amount + " paid using Paypal by: " + emailId);
+}
+```
+
+2) In ShoppingCartLambda class, we call the Consumer interface `pay`:
+```Java
+public class ShoppingCartLambda {
+    //List of items
+    List<Item> items;
+
+    public ShoppingCartLambda() {
+        this.items = new ArrayList<>();
+    }
+
+    public void addItem(Item item) {
+        this.items.add(item);
+    }
+
+    public void removeItem(Item item) {
+        this.items.remove(item);
+    }
+
+    public int calculateTotal() {
+        int sum = 0;
+        for(Item item : items) {
+            sum += item.getPrice();
+        }
+        return sum;
+    }
+
+    public void pay(Consumer<Integer> pay) {
+        int amount = calculateTotal();
+        pay.accept(amount);
+    }
+}
+```
+
+3) The test class:
+```Java
+public class ShoppingCartTest {
+    public static void main(String[] args) {
+        ShoppingCartLambda lambdaCart = new ShoppingCartLambda();
+
+        Item item1 = new Item("1234",10);
+        Item item2 = new Item("5678",40);
+
+        lambdaCart.addItem(item1);
+        lambdaCart.addItem(item2);
+
+        //pay by paypal
+        lambdaCart.pay(new PaypalStrategyLambda("myemail@example.com", "mypwd").pay);
+
+        //pay by credit card
+        lambdaCart.pay(new CreditCardStrategyLambda("Hu Wenyuan", "1234567890123456", "786", "12/22").pay);
+    }
+}
+```
