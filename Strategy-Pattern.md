@@ -138,14 +138,15 @@ public class CreditCardStrategyLambda {
     private String cvv;
     private String dateOfExpiry;
 
-    public CreditCardStrategyLambda(String nm, String ccNum, String cvv, String expiryDate){
+    public CreditCardStrategyLambda(String nm, String ccNum, String cvv, String expiryDate) {
         this.name = nm;
         this.cardNumber = ccNum;
         this.cvv = cvv;
         this.dateOfExpiry = expiryDate;
     }
 
-    public Consumer<Integer> pay = (amount) -> System.out.println(amount + " paid with credit/debit card: " + cardNumber);
+    public Consumer<Integer> pay =
+        (amount) -> System.out.println(amount + " paid with credit/debit card: " + cardNumber);
 }
 ```
 
@@ -154,12 +155,13 @@ public class PaypalStrategyLambda {
     private String emailId;
     private String password;
 
-    public PaypalStrategyLambda(String email, String pwd){
+    public PaypalStrategyLambda(String email, String pwd) {
         this.emailId = email;
         this.password = pwd;
     }
 
-    public Consumer<Integer> pay = (amount) -> System.out.println(amount + " paid using Paypal by: " + emailId);
+    public Consumer<Integer> pay =
+        (amount) -> System.out.println(amount + " paid using Paypal by: " + emailId);
 }
 ```
 
@@ -212,7 +214,8 @@ public class ShoppingCartTest {
         lambdaCart.pay(new PaypalStrategyLambda("myemail@example.com", "mypwd").pay);
 
         //pay by credit card
-        lambdaCart.pay(new CreditCardStrategyLambda("Hu Wenyuan", "1234567890123456", "786", "12/22").pay);
+        lambdaCart.pay(new CreditCardStrategyLambda("Hu Wenyuan",
+            "1234567890123456", "786", "12/22").pay);
     }
 }
 ```
