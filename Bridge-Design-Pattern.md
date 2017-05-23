@@ -14,6 +14,7 @@
 * ConcreteImplementor (normal class)
   * implements the Implementor interface
 
+![Bridge Design Pattern UML](http://howtodoinjava.com/wp-content/uploads/2015/10/Bridge_pattern_participants.png)
 ### Example
 1. AtssImplBase (Abstraction):
 ```Java
